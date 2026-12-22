@@ -38,7 +38,7 @@ import { fetchTransactionById, useMutateTransaction } from "../../repositories/t
 import {useConfirm} from 'material-ui-confirm'
 import NumberInput from "../../common/NumberInput";
 import DropdownSelect from "../../common/Select";
-import cron from "cron-parser";
+import { CronExpressionParser } from "cron-parser";
 import { useMutateSchedule } from "../../repositories/scheduledTasks";
 import VendorTextField from "./VendorTextField";
 import { getToken } from "../../components/fnApi";
@@ -457,7 +457,7 @@ const NewRecordForm = (props: NewRecordFormProps) => {
     if (!date) date = formData.date;
     let items = [];
     let isFuture = moment(formData.date).isAfter(moment().add(1, "day"));
-    let interval = cron.parseExpression(schedule.cronExpression, {
+    let interval = CronExpressionParser.parse(schedule.cronExpression, {
       startDate: moment.utc(date).format("YYYY-MM-DDTHH:mm:ss"),
       tz:"UTC"
     });
@@ -483,7 +483,7 @@ const NewRecordForm = (props: NewRecordFormProps) => {
   }, [selectAccountProps.show])
   
   const nextScheduledTrans = () => {
-    let sched = cron.parseExpression(schedule.cronExpression, {
+    let sched = CronExpressionParser.parse(schedule.cronExpression, {
       currentDate: moment(formData.date).toDate(),
     }); //new Cron.CronJob(formData.cronExpression, () => { }, () => { }, false,"Asia/Manila")
     //sched.setTime(new Cron.CronTime(moment(formData.date).toDate()))

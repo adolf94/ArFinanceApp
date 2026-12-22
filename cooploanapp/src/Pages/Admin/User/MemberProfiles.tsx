@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import numeral from "numeral"
 import { useEffect, useMemo, useState } from "react"
 import moment from "moment"
-import cron from 'cron-parser'
+import { CronExpressionParser } from 'cron-parser'
 import { getMemberProfiles, MEMBER_PROFILE, NewContribution, useMutateMemberProfile } from "../../../repositories/memberProfile"
 import { enqueueSnackbar } from "notistack"
 import { Contribution, MemberProfile } from "../../../@types/FinanceApi/memberProfile"
@@ -61,7 +61,7 @@ const MemberProfiles = ({ clients, year, option, tab }: MemberProfilesProps) => 
 
     let items = [];
     let expression = moment(option.firstInstallment).format(option?.frequency?.cron);
-    let interval = cron.parseExpression(expression, {
+    let interval = CronExpressionParser.parse(expression, {
       currentDate: moment(option.firstInstallment).toDate()
     });
     let i = 1;

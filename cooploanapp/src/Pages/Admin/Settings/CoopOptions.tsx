@@ -5,7 +5,6 @@ import NumberInput from "../../../components/NumberInput"
 import { DatePicker } from "@mui/x-date-pickers";
 import { useQuery } from "@tanstack/react-query";
 import { COOP_OPTION, getOptionByYear, useMutateCoopOption } from "../../../repositories/coopOption";
-import cron from 'cron-parser'
 
 const years = (()=>{
   let initial = 2023
